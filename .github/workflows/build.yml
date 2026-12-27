@@ -4,9 +4,6 @@ on:
   push:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,17 +17,16 @@ jobs:
 
       - name: Extract source
         run: |
-          mkdir -p source
-          unzip -o XperiaGrid-0.9.0-source.zip -d source
+          unzip -o XperiaGrid-0.9.1-source.zip -d source
 
       - name: Build APK
-        working-directory: source
         run: |
+          cd source
           chmod +x build.sh tools/fetch.sh
           ./build.sh
 
       - uses: actions/upload-artifact@v4
         with:
-          name: XperiaGrid-APK
+          name: XperiaGrid-apk
           path: source/build/*.apk
           if-no-files-found: error
